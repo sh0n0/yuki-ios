@@ -8,6 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		693FE61B2E967C0800E61D77 /* .gitignore in Sources */ = {isa = PBXBuildFile; fileRef = 693FE61A2E967C0200E61D77 /* .gitignore */; };
+		693FE62A2E967D3500E61D77 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6292E967D3500E61D77 /* SwiftSoup */; };
+		693FE62D2E967D5500E61D77 /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE62C2E967D5500E61D77 /* CombineMoya */; };
+		693FE62F2E967D5500E61D77 /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE62E2E967D5500E61D77 /* Moya */; };
+		693FE6312E967D5500E61D77 /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6302E967D5500E61D77 /* ReactiveMoya */; };
+		693FE6332E967D5500E61D77 /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6322E967D5500E61D77 /* RxMoya */; };
+		693FE64D2E9C13C400E61D77 /* .swift-format in Resources */ = {isa = PBXBuildFile; fileRef = 693FE64C2E9C13C400E61D77 /* .swift-format */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +38,7 @@
 		693FE5FD2E967AE600E61D77 /* YukiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YukiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		693FE6072E967AE600E61D77 /* YukiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YukiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		693FE61A2E967C0200E61D77 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		693FE64C2E9C13C400E61D77 /* .swift-format */ = {isa = PBXFileReference; lastKnownFileType = text; path = ".swift-format"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -57,6 +64,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				693FE6332E967D5500E61D77 /* RxMoya in Frameworks */,
+				693FE62D2E967D5500E61D77 /* CombineMoya in Frameworks */,
+				693FE6312E967D5500E61D77 /* ReactiveMoya in Frameworks */,
+				693FE62A2E967D3500E61D77 /* SwiftSoup in Frameworks */,
+				693FE62F2E967D5500E61D77 /* Moya in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +97,7 @@
 				693FE60A2E967AE600E61D77 /* YukiUITests */,
 				693FE5F12E967AE400E61D77 /* Products */,
 				693FE61A2E967C0200E61D77 /* .gitignore */,
+				693FE64C2E9C13C400E61D77 /* .swift-format */,
 			);
 			sourceTree = "<group>";
 		};
@@ -118,6 +131,11 @@
 			);
 			name = Yuki;
 			packageProductDependencies = (
+				693FE6292E967D3500E61D77 /* SwiftSoup */,
+				693FE62C2E967D5500E61D77 /* CombineMoya */,
+				693FE62E2E967D5500E61D77 /* Moya */,
+				693FE6302E967D5500E61D77 /* ReactiveMoya */,
+				693FE6322E967D5500E61D77 /* RxMoya */,
 			);
 			productName = Yuki;
 			productReference = 693FE5F02E967AE400E61D77 /* Yuki.app */;
@@ -201,6 +219,10 @@
 			);
 			mainGroup = 693FE5E72E967AE400E61D77;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				693FE6282E967D2400E61D77 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
+				693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 693FE5F12E967AE400E61D77 /* Products */;
 			projectDirPath = "";
@@ -218,6 +240,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				693FE64D2E9C13C400E61D77 /* .swift-format in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -417,7 +440,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sh0n0.Yuki;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sh0n0.yuki;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -449,7 +472,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sh0n0.Yuki;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sh0n0.yuki;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -585,6 +608,53 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		693FE6282E967D2400E61D77 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scinfu/SwiftSoup";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
+			};
+		};
+		693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Moya/Moya.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 15.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		693FE6292E967D3500E61D77 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE6282E967D2400E61D77 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
+		};
+		693FE62C2E967D5500E61D77 /* CombineMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = CombineMoya;
+		};
+		693FE62E2E967D5500E61D77 /* Moya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = Moya;
+		};
+		693FE6302E967D5500E61D77 /* ReactiveMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = ReactiveMoya;
+		};
+		693FE6322E967D5500E61D77 /* RxMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = RxMoya;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 693FE5E82E967AE400E61D77 /* Project object */;
 }
