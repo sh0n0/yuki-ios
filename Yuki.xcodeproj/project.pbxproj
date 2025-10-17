@@ -14,6 +14,7 @@
 		693FE6312E967D5500E61D77 /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6302E967D5500E61D77 /* ReactiveMoya */; };
 		693FE6332E967D5500E61D77 /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6322E967D5500E61D77 /* RxMoya */; };
 		693FE64D2E9C13C400E61D77 /* .swift-format in Resources */ = {isa = PBXBuildFile; fileRef = 693FE64C2E9C13C400E61D77 /* .swift-format */; };
+		693FE6822EA2B14E00E61D77 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 693FE6812EA2B14E00E61D77 /* Kingfisher */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,6 +65,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				693FE6822EA2B14E00E61D77 /* Kingfisher in Frameworks */,
 				693FE6332E967D5500E61D77 /* RxMoya in Frameworks */,
 				693FE62D2E967D5500E61D77 /* CombineMoya in Frameworks */,
 				693FE6312E967D5500E61D77 /* ReactiveMoya in Frameworks */,
@@ -136,6 +138,7 @@
 				693FE62E2E967D5500E61D77 /* Moya */,
 				693FE6302E967D5500E61D77 /* ReactiveMoya */,
 				693FE6322E967D5500E61D77 /* RxMoya */,
+				693FE6812EA2B14E00E61D77 /* Kingfisher */,
 			);
 			productName = Yuki;
 			productReference = 693FE5F02E967AE400E61D77 /* Yuki.app */;
@@ -222,6 +225,7 @@
 			packageReferences = (
 				693FE6282E967D2400E61D77 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
 				693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */,
+				693FE6802EA2B14E00E61D77 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 693FE5F12E967AE400E61D77 /* Products */;
@@ -626,6 +630,14 @@
 				minimumVersion = 15.0.3;
 			};
 		};
+		693FE6802EA2B14E00E61D77 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -653,6 +665,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 693FE62B2E967D5500E61D77 /* XCRemoteSwiftPackageReference "Moya" */;
 			productName = RxMoya;
+		};
+		693FE6812EA2B14E00E61D77 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 693FE6802EA2B14E00E61D77 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
