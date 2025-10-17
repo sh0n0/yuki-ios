@@ -14,6 +14,7 @@ struct ArticleImage: View {
                 image
                     .resizable()
                     .scaledToFit()
+                    .frame(maxHeight: 200)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .padding(.vertical, 8)
             case .failure:

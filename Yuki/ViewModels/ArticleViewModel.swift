@@ -26,6 +26,7 @@ class ArticleViewModel {
 
     var state: State = .idle
     var lastError: Error?
+    var selectedText: String? = nil
     
     init(client: YukiAPIClient = .shared) {
         self.client = client
@@ -43,5 +44,13 @@ class ArticleViewModel {
             self.state = .failed(error)
             print(error)
         }
+    }
+    
+    func selectText(text: String) {
+        self.selectedText = text
+    }
+    
+    func clearSelectedText() {
+        self.selectedText = nil
     }
 }
