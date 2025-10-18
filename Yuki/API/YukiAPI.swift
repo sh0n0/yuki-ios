@@ -41,14 +41,14 @@ extension YukiAPI: TargetType {
 
     var headers: [String: String]? {
         // TODO: Use .xcconfig or something
-        let username="xxx"
-        let password="xxx"
+        let username = "xxx"
+        let password = "xxx"
         let credentialData = "\(username):\(password)".data(using: .utf8)!
         let base64Credential = credentialData.base64EncodedString()
-        
+
         return [
             "Content-Type": "application/json",
-            "Authorization": "Basic \(base64Credential)"
+            "Authorization": "Basic \(base64Credential)",
         ]
     }
 }

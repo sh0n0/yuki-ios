@@ -10,7 +10,13 @@ struct ArticleDetailView: View {
     private var isPresented: Binding<Bool> {
         Binding(
             get: { viewModel.selectedText != nil },
-            set: { if !$0 { withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { viewModel.clearSelectedText() } } }
+            set: {
+                if !$0 {
+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+                        viewModel.clearSelectedText()
+                    }
+                }
+            }
         )
     }
 
@@ -44,8 +50,14 @@ struct ArticleDetailView: View {
                         .matchedGeometryEffect(id: "sentence_\(text.hashValue)", in: namespace)
                         .opacity(isAppearing ? 1 : 0)
                         .offset(y: isAppearing ? 0 : 8)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.9), value: isAppearing)
-                        .onTapGesture { withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { viewModel.clearSelectedText() } }
+                        .animation(
+                            .spring(response: 0.35, dampingFraction: 0.9), value: isAppearing
+                        )
+                        .onTapGesture {
+                            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+                                viewModel.clearSelectedText()
+                            }
+                        }
                 }
                 .padding([.horizontal, .top])
                 .padding(.top, 16)
@@ -71,7 +83,9 @@ struct ArticleDetailView: View {
                             .cornerRadius(8)
                             .opacity(isAppearing ? 1 : 0)
                             .scaleEffect(isAppearing ? 1.0 : 0.98)
-                            .animation(.spring(response: 0.3, dampingFraction: 0.9), value: isAppearing)
+                            .animation(
+                                .spring(response: 0.3, dampingFraction: 0.9), value: isAppearing
+                            )
                             .transition(.opacity)
                         } else {
                             HStack {
@@ -85,12 +99,15 @@ struct ArticleDetailView: View {
                             .padding(.vertical, 24)
                             .opacity(isAppearing ? 1 : 0)
                             .scaleEffect(isAppearing ? 1.0 : 0.98)
-                            .animation(.spring(response: 0.3, dampingFraction: 0.9), value: isAppearing)
+                            .animation(
+                                .spring(response: 0.3, dampingFraction: 0.9), value: isAppearing
+                            )
                             .transition(.opacity)
                         }
                     }
                     .padding()
-                    .animation(.spring(response: 0.35, dampingFraction: 0.9), value: viewModel.explanation)
+                    .animation(
+                        .spring(response: 0.35, dampingFraction: 0.9), value: viewModel.explanation)
                 }
             }
             .background(Color(uiColor: .systemBackground))
@@ -102,4 +119,3 @@ struct ArticleDetailView: View {
         }
     }
 }
-

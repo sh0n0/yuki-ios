@@ -14,7 +14,8 @@ struct ArticleView: View {
 
     // Split a paragraph into sentences by period, preserving the period
     private func splitSentences(_ text: String) -> [String] {
-        let parts = text
+        let parts =
+            text
             .components(separatedBy: ".")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
@@ -47,7 +48,8 @@ struct ArticleView: View {
 
                             // Paragraph sections
                             let paragraphs = splitParagraphs(article.text)
-                            ForEach(Array(paragraphs.enumerated()), id: \.offset) { pIndex, paragraph in
+                            ForEach(Array(paragraphs.enumerated()), id: \.offset) {
+                                pIndex, paragraph in
                                 VStack(alignment: .leading, spacing: 8) {
                                     // Paragraph header / visual separator
                                     HStack(spacing: 8) {
@@ -63,13 +65,18 @@ struct ArticleView: View {
 
                                     // Sentences inside paragraph
                                     let sentences = splitSentences(paragraph)
-                                    ForEach(Array(sentences.enumerated()), id: \.offset) { sIndex, sentence in
+                                    ForEach(Array(sentences.enumerated()), id: \.offset) {
+                                        sIndex, sentence in
                                         Text(sentence)
                                             .font(.body)
                                             .frame(maxWidth: .infinity, alignment: .leading)
-                                            .matchedGeometryEffect(id: "sentence_\(sentence.hashValue)", in: namespace)
+                                            .matchedGeometryEffect(
+                                                id: "sentence_\(sentence.hashValue)", in: namespace
+                                            )
                                             .onTapGesture {
-                                                withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
+                                                withAnimation(
+                                                    .spring(response: 0.5, dampingFraction: 0.8)
+                                                ) {
                                                     viewModel.selectText(text: sentence)
                                                 }
                                             }

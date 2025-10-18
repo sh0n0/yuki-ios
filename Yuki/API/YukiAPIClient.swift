@@ -19,7 +19,7 @@ final class YukiAPIClient {
         )
         return decoded.article
     }
-    
+
     func explain(text: String) async throws -> String {
         let response = try await provider.asyncRequest(.explain(text: text))
         struct ExplainResponse: Decodable {
