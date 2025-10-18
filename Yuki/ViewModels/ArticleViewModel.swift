@@ -3,7 +3,7 @@ import Foundation
 @Observable
 class ArticleViewModel {
     private let client: YukiAPIClient
-    
+
     enum State: Equatable {
         case idle
         case loading
@@ -27,11 +27,12 @@ class ArticleViewModel {
     var state: State = .idle
     var lastError: Error?
     var selectedText: String? = nil
-    
+    var explanation: String? = nil
+
     init(client: YukiAPIClient = .shared) {
         self.client = client
     }
-    
+
     @MainActor
     func generateArticle(languageCode: LanguageCode, title: String) async {
         state = .loading
@@ -45,12 +46,23 @@ class ArticleViewModel {
             print(error)
         }
     }
-    
+
+    @MainActor
+    func explain(text: String) async {
+        do {
+            let explanation = try await client.explain(text: text)
+            self.explanation = explanation
+        } catch {
+            print("Error explaining text: \(error)")
+        }
+    }
+
     func selectText(text: String) {
         self.selectedText = text
     }
-    
+
     func clearSelectedText() {
         self.selectedText = nil
+        self.explanation = nil
     }
 }

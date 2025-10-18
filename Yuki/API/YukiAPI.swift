@@ -4,6 +4,7 @@ import Moya
 
 enum YukiAPI {
     case generateArticle(languageCode: LanguageCode, title: String)
+    case explain(text: String)
 }
 
 extension YukiAPI: TargetType {
@@ -14,6 +15,8 @@ extension YukiAPI: TargetType {
         switch self {
         case .generateArticle(let lang, let title):
             return "/\(lang.rawValue)/articles/\(title)"
+        case .explain:
+            return "/explain"
         }
     }
 
@@ -21,10 +24,20 @@ extension YukiAPI: TargetType {
         switch self {
         case .generateArticle:
             return .post
+        case .explain:
+            return .post
         }
     }
 
-    var task: Task { .requestPlain }
+    var task: Task {
+        switch self {
+        case .generateArticle:
+            return .requestPlain
+        case .explain(let text):
+            let payload = ["text": text]
+            return .requestJSONEncodable(payload)
+        }
+    }
 
     var headers: [String: String]? {
         // TODO: Use .xcconfig or something
