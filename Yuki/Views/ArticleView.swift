@@ -4,6 +4,9 @@ struct ArticleView: View {
     @State private var viewModel = ArticleViewModel()
     @Namespace private var namespace
 
+    let languageCode: LanguageCode
+    let title: String
+
     // Split text into paragraphs by newline
     private func splitParagraphs(_ fullText: String) -> [String] {
         fullText
@@ -93,7 +96,11 @@ struct ArticleView: View {
                 Text(error.localizedDescription).foregroundStyle(.red)
             }
         }.task {
-            await viewModel.generateArticle(languageCode: .fr, title: "Pomme")
+            await viewModel.generateArticle(languageCode: languageCode, title: title)
         }
     }
+}
+
+#Preview {
+    ArticleView(languageCode: .fr, title: "Pomme")
 }

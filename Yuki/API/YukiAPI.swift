@@ -5,6 +5,7 @@ import Moya
 enum YukiAPI {
     case generateArticle(languageCode: LanguageCode, title: String)
     case explain(text: String)
+    case randomArticle(languageCode: LanguageCode)
 }
 
 extension YukiAPI: TargetType {
@@ -17,6 +18,8 @@ extension YukiAPI: TargetType {
             return "/\(lang.rawValue)/articles/\(title)"
         case .explain:
             return "/explain"
+        case .randomArticle(let lang):
+            return "/\(lang.rawValue)/articles/random"
         }
     }
 
@@ -26,6 +29,8 @@ extension YukiAPI: TargetType {
             return .post
         case .explain:
             return .post
+        case .randomArticle:
+            return .get
         }
     }
 
@@ -36,6 +41,8 @@ extension YukiAPI: TargetType {
         case .explain(let text):
             let payload = ["text": text]
             return .requestJSONEncodable(payload)
+        case .randomArticle:
+            return .requestPlain
         }
     }
 

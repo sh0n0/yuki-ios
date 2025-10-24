@@ -20,6 +20,13 @@ final class YukiAPIClient {
         return decoded.article
     }
 
+    func fetchRandomArticles(languageCode: LanguageCode) async throws -> [ArticleDescription] {
+        let response = try await self.provider.asyncRequest(
+            .randomArticle(languageCode: languageCode))
+        let decoded = try self.jsonDecoder.decode(RandomArticlesResponse.self, from: response.data)
+        return decoded.articles
+    }
+
     func explain(text: String) async throws -> String {
         let response = try await provider.asyncRequest(.explain(text: text))
         struct ExplainResponse: Decodable {
