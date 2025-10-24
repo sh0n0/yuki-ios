@@ -7,24 +7,6 @@ struct ArticleView: View {
     let languageCode: LanguageCode
     let title: String
 
-    // Split text into paragraphs by newline
-    private func splitParagraphs(_ fullText: String) -> [String] {
-        fullText
-            .split(separator: "\n")
-            .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-    }
-
-    // Split a paragraph into sentences by period, preserving the period
-    private func splitSentences(_ text: String) -> [String] {
-        let parts =
-            text
-            .components(separatedBy: ".")
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-        return parts.map { $0 + "." }
-    }
-
     var body: some View {
         Group {
             switch viewModel.state {
@@ -50,9 +32,8 @@ struct ArticleView: View {
                             }
 
                             // Paragraph sections
-                            let paragraphs = splitParagraphs(article.text)
-                            ForEach(Array(paragraphs.enumerated()), id: \.offset) {
-                                pIndex, paragraph in
+                            ForEach(Array(viewModel.paragraphs.enumerated()), id: \.offset) {
+                                pIndex, sentences in
                                 VStack(alignment: .leading, spacing: 8) {
                                     // Paragraph header / visual separator
                                     HStack(spacing: 8) {
@@ -67,7 +48,6 @@ struct ArticleView: View {
                                     .padding(.vertical, 8)
 
                                     // Sentences inside paragraph
-                                    let sentences = splitSentences(paragraph)
                                     ForEach(Array(sentences.enumerated()), id: \.offset) {
                                         sIndex, sentence in
                                         Text(sentence)

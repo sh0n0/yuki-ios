@@ -26,6 +26,9 @@ class ArticleViewModel {
 
     var state: State = .idle
     var lastError: Error?
+    
+    var paragraphs: [[String]] = []
+    
     var selectedText: String? = nil
     var explanation: String? = nil
 
@@ -36,9 +39,11 @@ class ArticleViewModel {
     @MainActor
     func generateArticle(languageCode: LanguageCode, title: String) async {
         state = .loading
+        self.paragraphs = []
         lastError = nil
         do {
             let article = try await client.generateArticle(languageCode: languageCode, title: title)
+            self.paragraphs = article.text.paragraphs.map { $0.sentences }
             self.state = .loaded(article)
         } catch {
             self.lastError = error
