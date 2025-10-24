@@ -4,31 +4,11 @@ import Foundation
 class ArticleViewModel {
     private let client: YukiAPIClient
 
-    enum State: Equatable {
-        case idle
-        case loading
-        case loaded(Article)
-        case failed(Error)
-
-        static func == (lhs: State, rhs: State) -> Bool {
-            switch (lhs, rhs) {
-            case (.idle, .idle), (.loading, .loading):
-                return true
-            case (.loaded, .loaded):
-                return true
-            case (.failed, .failed):
-                return true
-            default:
-                return false
-            }
-        }
-    }
-
-    var state: State = .idle
+    var state: LoadState<Article> = .idle
     var lastError: Error?
-    
+
     var paragraphs: [[String]] = []
-    
+
     var selectedText: String? = nil
     var explanation: String? = nil
 

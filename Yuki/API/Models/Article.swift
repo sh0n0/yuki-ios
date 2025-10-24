@@ -8,13 +8,13 @@ struct ArticleResponse: Codable {
     let article: Article
 }
 
-struct ArticleDescription: Codable {
+struct ArticleDescription: Codable, Equatable {
     let title: String
     let thumbnailUrl: String?
     let description: String
 }
 
-struct Article: Codable {
+struct Article: Codable, Equatable {
     let title: String
     let text: String
     let links: [String]
