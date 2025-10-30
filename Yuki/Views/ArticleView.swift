@@ -18,7 +18,7 @@ struct ArticleView: View {
                         text: selectedText,
                         viewModel: viewModel,
                         namespace: namespace
-                    )
+                    ).toolbar(.hidden, for: .navigationBar)
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
@@ -75,7 +75,7 @@ struct ArticleView: View {
             case .failed(let error):
                 Text(error.localizedDescription).foregroundStyle(.red)
             }
-        }.task {
+        }.toolbar(.hidden, for: .tabBar).task {
             await viewModel.generateArticle(languageCode: languageCode, title: title)
         }
     }

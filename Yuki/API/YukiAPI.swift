@@ -6,6 +6,7 @@ enum YukiAPI {
     case generateArticle(languageCode: LanguageCode, title: String)
     case explain(text: String)
     case randomArticle(languageCode: LanguageCode)
+    case readingHistory(languageCode: LanguageCode)
 }
 
 extension YukiAPI: TargetType {
@@ -20,6 +21,8 @@ extension YukiAPI: TargetType {
             return "/explain"
         case .randomArticle(let lang):
             return "/\(lang.rawValue)/articles/random"
+        case .readingHistory(let lang):
+            return "/\(lang.rawValue)/articles/history"
         }
     }
 
@@ -30,6 +33,8 @@ extension YukiAPI: TargetType {
         case .explain:
             return .post
         case .randomArticle:
+            return .get
+        case .readingHistory:
             return .get
         }
     }
@@ -42,6 +47,8 @@ extension YukiAPI: TargetType {
             let payload = ["text": text]
             return .requestJSONEncodable(payload)
         case .randomArticle:
+            return .requestPlain
+        case .readingHistory:
             return .requestPlain
         }
     }

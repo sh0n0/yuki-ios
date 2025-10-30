@@ -4,7 +4,7 @@ import SwiftUI
 struct YukiApp: App {
     var body: some Scene {
         WindowGroup {
-            RandomArticlesView()
+            RootTabView()
         }
     }
 }

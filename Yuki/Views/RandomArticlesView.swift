@@ -49,7 +49,9 @@ struct RandomArticlesView: View {
                 }
             }
             .task {
-                await viewModel.fetch(languageCode: .fr)
+                if case .idle = viewModel.state {
+                    await viewModel.fetch(languageCode: .fr)
+                }
             }
         }
     }

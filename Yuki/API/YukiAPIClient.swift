@@ -27,6 +27,13 @@ final class YukiAPIClient {
         return decoded.articles
     }
 
+    func fetchReadingHistory(languageCode: LanguageCode) async throws -> [ReadingHistory] {
+        let response = try await self.provider.asyncRequest(
+            .readingHistory(languageCode: languageCode))
+        let decoded = try self.jsonDecoder.decode(ReadingHistoryResponse.self, from: response.data)
+        return decoded.history
+    }
+
     func explain(text: String) async throws -> String {
         let response = try await provider.asyncRequest(.explain(text: text))
         struct ExplainResponse: Decodable {
