@@ -7,6 +7,8 @@ struct ArticleView: View {
     let languageCode: LanguageCode
     let title: String
 
+    @Environment(\.isLanguageButtonShown) private var isLanguageButtonShown
+
     var body: some View {
         Group {
             switch viewModel.state {
@@ -77,6 +79,10 @@ struct ArticleView: View {
             }
         }.toolbar(.hidden, for: .tabBar).task {
             await viewModel.generateArticle(languageCode: languageCode, title: title)
+        }.onAppear {
+            isLanguageButtonShown.wrappedValue = false
+        }.onDisappear {
+            isLanguageButtonShown.wrappedValue = true
         }
     }
 }

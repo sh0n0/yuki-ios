@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct RandomArticlesView: View {
+    let languageCode: LanguageCode
     @State private var viewModel = RandomArticlesViewModel()
 
     var body: some View {
@@ -15,7 +16,7 @@ struct RandomArticlesView: View {
                             ForEach(Array(articles.enumerated()), id: \.offset) { index, article in
                                 NavigationLink(
                                     destination: ArticleView(
-                                        languageCode: .fr, title: article.title)
+                                        languageCode: languageCode, title: article.title)
                                 ) {
                                     RandomArticleRowView(article: article)
                                 }
@@ -33,7 +34,7 @@ struct RandomArticlesView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Button("Retry") {
-                            Task { await viewModel.fetch(languageCode: .fr) }
+                            Task { await viewModel.fetch(languageCode: languageCode) }
                         }
                     }
                 }
@@ -41,16 +42,16 @@ struct RandomArticlesView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        Task { await viewModel.fetch(languageCode: .fr) }
+                        Task { await viewModel.fetch(languageCode: languageCode) }
                     } label: {
                         Image(systemName: "arrow.clockwise")
                     }
                     .help("Fetch another random article")
                 }
             }
-            .task {
+            .task(id: languageCode) {
                 if case .idle = viewModel.state {
-                    await viewModel.fetch(languageCode: .fr)
+                    await viewModel.fetch(languageCode: languageCode)
                 }
             }
         }
@@ -58,5 +59,5 @@ struct RandomArticlesView: View {
 }
 
 #Preview {
-    RandomArticlesView()
+    RandomArticlesView(languageCode: .fr)
 }

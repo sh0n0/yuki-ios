@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ReadingHistoryView: View {
+    let languageCode: LanguageCode
     @State private var viewModel = ReadingHistoryViewModel()
 
     var body: some View {
@@ -12,7 +13,7 @@ struct ReadingHistoryView: View {
                 List {
                     ForEach(entries, id: \.articleId) { entry in
                         NavigationLink {
-                            ArticleView(languageCode: .fr, title: entry.title)
+                            ArticleView(languageCode: languageCode, title: entry.title)
                         } label: {
                             HStack(alignment: .top, spacing: 12) {
                                 ReadingHistoryImage(imageURLString: entry.imageUrl)
@@ -34,17 +35,17 @@ struct ReadingHistoryView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Button("Retry") {
-                        Task { await viewModel.fetch() }
+                        Task { await viewModel.fetch(languageCode: languageCode) }
                     }
                 }
             }
         }
         .task {
-            await viewModel.fetch()
+            await viewModel.fetch(languageCode: languageCode)
         }.navigationTitle("Reading History")
     }
 }
 
 #Preview {
-    ReadingHistoryView()
+    ReadingHistoryView(languageCode: .fr)
 }

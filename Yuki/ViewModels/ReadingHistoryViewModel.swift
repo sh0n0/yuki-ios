@@ -11,10 +11,10 @@ class ReadingHistoryViewModel {
     }
 
     @MainActor
-    func fetch() async {
+    func fetch(languageCode: LanguageCode) async {
         state = .loading
         do {
-            let data = try await client.fetchReadingHistory(languageCode: .fr)
+            let data = try await client.fetchReadingHistory(languageCode: languageCode)
             state = .loaded(data)
         } catch {
             state = .failed(error)

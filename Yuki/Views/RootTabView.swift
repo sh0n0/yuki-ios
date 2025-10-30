@@ -11,15 +11,40 @@ struct RootTabView: View {
         )
     }
 
-    var body: some View {
-        TabView(selection: selection) {
-            RandomArticlesView()
-                .tabItem { Label("Random", systemImage: "shuffle") }
-                .tag(RootTab.random)
+    @LanguageCodeStorage private var languageCode
 
-            ReadingHistoryView()
-                .tabItem { Label("History", systemImage: "book") }
-                .tag(RootTab.history)
+    @State private var showingLanguagePicker = false
+    @State private var isLanguageButtonShown = true
+
+    var body: some View {
+        ZStack {
+            TabView(selection: selection) {
+                RandomArticlesView(languageCode: languageCode)
+                    .tabItem { Label("Random", systemImage: "shuffle") }
+                    .tag(RootTab.random)
+                    .environment(\.isLanguageButtonShown, $isLanguageButtonShown)
+
+                ReadingHistoryView(languageCode: languageCode)
+                    .tabItem { Label("History", systemImage: "book") }
+                    .tag(RootTab.history)
+                    .environment(\.isLanguageButtonShown, $isLanguageButtonShown)
+            }
+            if isLanguageButtonShown {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        LanguageButton(flagText: languageCode.flag) {
+                            showingLanguagePicker = true
+                        }
+                        .padding(.bottom, 30)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showingLanguagePicker) {
+            LanguagePickerSheet(selectedLanguage: $languageCode)
         }
     }
 }
